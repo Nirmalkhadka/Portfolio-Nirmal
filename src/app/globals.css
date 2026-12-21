@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/*
+ * "Terraces at dawn" — tokens
+ * night  #0F1A1C  page background, a blue-green valley at night
+ * ridge  #17262A  raised surfaces
+ * husk   #ECE4D0  primary text, the colour of dry rice husk
+ * silt   #94A39E  secondary text
+ * gham   #F4B23E  sun amber (gham = sun in Nepali); actions and highlights
+ * water  #7FB7C4  irrigation blue; secondary accent
+ */
+@theme {
+  --color-night: #0f1a1c;
+  --color-ridge: #17262a;
+  --color-ridge-2: #1e3236;
+  --color-line: #2a4044;
+  --color-husk: #ece4d0;
+  --color-silt: #94a39e;
+  --color-gham: #f4b23e;
+  --color-gham-deep: #c98a1b;
+  --color-water: #7fb7c4;
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3.6rem, 12.5vw, 10.5rem);
+  --text-display--line-height: 0.84;
+  --text-section: clamp(2.4rem, 6vw, 4.75rem);
+  --text-section--line-height: 0.95;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-night);
+    color: var(--color-husk);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gham);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gham);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .display {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    font-weight: 750;
+    font-variation-settings: "wdth" 78, "opsz" 96;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title {
+    font-size: var(--text-section);
+    line-height: var(--text-section--line-height);
+    font-weight: 700;
+    font-variation-settings: "wdth" 82, "opsz" 96;
+    letter-spacing: -0.015em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.35rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+  .btn-primary {
+    background: var(--color-gham);
+    color: var(--color-night);
+  }
+  .btn-primary:hover {
+    background: #ffc35a;
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    color: var(--color-husk);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-husk);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Hero visual: SVG first, WebGL hill fades in once ready. */
+  /* Mobile: the hill sits behind the name, fading out before the body copy. */
+  .hero-visual {
+    position: absolute;
+    pointer-events: none;
+    inset: 0 -38% auto 30%;
+    height: 20rem;
+    opacity: 0.7;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 62%, transparent 82%);
+  }
+  @media (min-width: 900px) {
+    .hero-visual {
+      inset: 0 -4vw 0 auto;
+      width: 60%;
+      height: 100%;
+      opacity: 1;
+      mask-image: linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(#000, #000);
+      mask-composite: intersect;
+    }
+  }
+  .hero-visual__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 6% 4% 10%;
+    transition: opacity 900ms ease;
+  }
+  .hero-visual canvas {
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+  .hero-visual[data-mode="3d"] .hero-visual__svg {
+    opacity: 0;
+  }
+  .hero-visual[data-mode="3d"] canvas {
+    opacity: 1;
+  }
+
+  /* The one orchestrated entrance: hero lines rise in sequence. */
+  .rise {
+    animation: rise 900ms var(--ease-out-quint) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+
+  /* Irrigation flow through the Super Krishak architecture, lit by scroll. */
+  .flow-line {
+    background: linear-gradient(to right, var(--color-water), var(--color-gham));
+    transform-origin: left;
+  }
+  @media (max-width: 767px) {
+    .flow-line {
+      background: linear-gradient(to bottom, var(--color-water), var(--color-gham));
+      transform-origin: top;
+    }
+  }
+
+  /* Experience timeline rail fills as you scroll past it. */
+  .rail-fill {
+    transform-origin: top;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-line {
+        animation: grow-x linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+      @media (max-width: 767px) {
+        .flow-line {
+          animation-name: grow-y;
+        }
+      }
+      .flow-node {
+        animation: node-on linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 40%;
+      }
+      .rail-fill {
+        animation: grow-y linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 70%;
+      }
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes node-on {
+    from {
+      border-color: var(--color-line);
+      color: var(--color-silt);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation: none;
+    }
+  }
+}
