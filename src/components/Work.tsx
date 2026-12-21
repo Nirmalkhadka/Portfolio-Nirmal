@@ -19,7 +19,7 @@ const columns: { category: ProjectCategory; title: string; blurb: string }[] = [
 function ProjectItem({ project }: { project: Project }) {
   const primary = project.live_url ?? project.repo_url;
   return (
-    <li className="group border-t border-line py-7 first:border-t-0 first:pt-0">
+    <li className="group relative border-t border-line py-7 transition-colors duration-200 hover:border-gham/70 focus-within:border-gham/70">
       <div className="flex items-baseline justify-between gap-4">
         <h4 className="text-[1.45rem] font-semibold leading-tight tracking-tight">
           {primary ? (
@@ -29,7 +29,8 @@ function ProjectItem({ project }: { project: Project }) {
               href={primary}
               target="_blank"
               rel="noopener"
-              className="transition-colors hover:text-gham"
+              // Stretched link: the whole item opens the primary destination.
+              className="transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-gham"
             >
               {project.title}
             </TrackedLink>
@@ -42,7 +43,7 @@ function ProjectItem({ project }: { project: Project }) {
       <p className="mt-2 max-w-[38rem] text-silt">{project.summary}</p>
       <p className="mt-3 text-[0.95rem] text-husk/85">{project.stack.join(", ")}</p>
       {(project.live_url || project.repo_url) && (
-        <p className="mt-3 flex gap-5 text-[0.95rem]">
+        <p className="relative z-10 mt-3 flex w-fit gap-5 text-[0.95rem]">
           {project.live_url && (
             <TrackedLink
               event="project_click"
@@ -79,23 +80,28 @@ export async function Work() {
   return (
     <section id="work" className="border-b border-line/70 py-24 md:py-32" aria-labelledby="work-title">
       <div className="shell">
-        <h2 id="work-title" className="section-title max-w-[14ch]">
-          I build it, then I try to break it.
+        <h2 id="work-title" className="section-title">
+          I build it,
+          <br />
+          then I try to break it.
         </h2>
         <p className="mt-5 max-w-[36rem] text-silt">
           Half my work ships features. The other half proves they hold up: automated tests, data checks
           and release validation.
         </p>
 
-        <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-20">
+        {/* Columns share a subgrid row, so both project lists start on the same line. */}
+        <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-8">
           {columns.map((col) => {
             const items = projects.filter((p) => p.category === col.category);
             if (!items.length) return null;
             return (
-              <div key={col.category}>
-                <h3 className="text-lg font-semibold">{col.title}</h3>
-                <p className="mt-1 text-silt">{col.blurb}</p>
-                <ul className="mt-8">
+              <div key={col.category} className="lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+                <div>
+                  <h3 className="text-lg font-semibold">{col.title}</h3>
+                  <p className="mt-1 max-w-[30rem] text-silt">{col.blurb}</p>
+                </div>
+                <ul className="mt-8 lg:mt-0">
                   {items.map((p) => (
                     <ProjectItem key={p.slug} project={p} />
                   ))}

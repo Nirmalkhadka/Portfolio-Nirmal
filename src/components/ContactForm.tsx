@@ -5,8 +5,13 @@ import { submitContact, type ContactField, type ContactState } from "@/app/actio
 
 const initialState: ContactState = { status: "idle", message: "" };
 
+// Edge border holds 3:1 against the night field and the ridge panel (WCAG 1.4.11);
+// placeholder is full silt (6.7:1) so the hint stays readable.
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-line bg-night px-4 py-3 text-husk placeholder:text-silt/60 transition-colors focus:border-gham focus:outline-none aria-[invalid=true]:border-[#e8806a]";
+  "mt-2 block min-h-12 w-full rounded-lg border border-edge bg-night px-4 py-3 leading-normal text-husk placeholder:text-silt transition-colors hover:border-silt focus:border-gham focus-visible:outline-offset-0 aria-[invalid=true]:border-[#e8806a]";
+
+// Native select with the arrow redrawn (.select-field), so it matches the text fields.
+const selectClass = `${fieldClass} select-field pr-11`;
 
 function FieldError({ id, error }: { id: string; error?: string }) {
   if (!error) return null;
@@ -108,7 +113,7 @@ export function ContactForm() {
             id="opportunity"
             name="opportunity"
             defaultValue={v.opportunity ?? "full_time"}
-            className={fieldClass}
+            className={selectClass}
             {...a11y("opportunity")}
           >
             <option value="full_time">Full-time</option>

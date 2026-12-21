@@ -48,6 +48,12 @@ export const flagship = {
     "Managed deployment and hosting on AWS",
   ],
   stack: ["TypeScript", "Django", "Django REST APIs", "AWS"],
+  facts: [
+    { label: "My role", value: "Lead, developer and QA" },
+    { label: "Team", value: "Me and one developer" },
+    { label: "Built with", value: "TypeScript, Django REST APIs" },
+    { label: "Hosted on", value: "AWS" },
+  ],
   flow: [
     { label: "Farmers & field teams", detail: "Browser, mobile-first" },
     { label: "TypeScript frontend", detail: "Typed UI and API client" },

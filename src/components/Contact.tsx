@@ -22,7 +22,7 @@ export function Contact() {
                   event="contact_click"
                   target_id="contact-email"
                   href={`mailto:${profile.email}`}
-                  className="link break-all text-[clamp(1.15rem,2.2vw,1.5rem)] font-semibold text-gham"
+                  className="link break-words text-[clamp(1.15rem,2.2vw,1.5rem)] font-semibold text-gham"
                 >
                   {profile.email}
                 </TrackedLink>

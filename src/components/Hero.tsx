@@ -12,7 +12,7 @@ export function Hero() {
     >
       <HeroVisual />
 
-      <div className="shell relative z-10 flex flex-1 flex-col justify-center pb-14 pt-10 md:pb-16 md:pt-16">
+      <div className="shell relative z-10 flex flex-1 flex-col justify-start pb-14 pt-10 md:pb-16 md:pt-16 min-[900px]:justify-center">
         <p className="rise flex items-center gap-3 text-[0.95rem] text-silt" style={{ "--i": 0 } as React.CSSProperties}>
           <Image
             src={profile.photo}
@@ -28,7 +28,7 @@ export function Hero() {
           </span>
         </p>
 
-        <h1 id="hero-name" className="display rise mt-6" style={{ "--i": 1 } as React.CSSProperties}>
+        <h1 id="hero-name" className="display name-settle mt-6">
           Nirmal
           <br />
           Khadka
