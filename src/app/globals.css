@@ -8,12 +8,14 @@
  * silt   #94A39E  secondary text
  * gham   #F4B23E  sun amber (gham = sun in Nepali); actions and highlights
  * water  #7FB7C4  irrigation blue; secondary accent
+ * edge   #5E787C  form-control outlines (3:1 against night and ridge)
  */
 @theme {
   --color-night: #0f1a1c;
   --color-ridge: #17262a;
   --color-ridge-2: #1e3236;
   --color-line: #2a4044;
+  --color-edge: #5e787c;
   --color-husk: #ece4d0;
   --color-silt: #94a39e;
   --color-gham: #f4b23e;
@@ -22,7 +24,8 @@
 
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(3.6rem, 12.5vw, 10.5rem);
+  /* Also capped by viewport height so a 1280x720 laptop still sees the CTAs and skills above the fold. */
+  --text-display: clamp(3.6rem, min(12.5vw, 19svh), 10.5rem);
   --text-display--line-height: 0.84;
   --text-section: clamp(2.4rem, 6vw, 4.75rem);
   --text-section--line-height: 0.95;
@@ -65,7 +68,9 @@
   h3 {
     text-wrap: balance;
   }
-  p {
+  p,
+  li,
+  dd {
     text-wrap: pretty;
   }
 }
@@ -122,6 +127,16 @@
     border-color: var(--color-husk);
   }
 
+  .select-field {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2394a39e' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 12px 8px;
+  }
+
   .link {
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
@@ -133,22 +148,52 @@
   }
 
   /* Hero visual: SVG first, WebGL hill fades in once ready. */
-  /* Mobile: the hill sits behind the name, fading out before the body copy. */
+  /*
+   * Below 900px the hill sits in the slot beside the two lines of the name:
+   * it starts under the portrait row and is faded out by the name's baseline,
+   * so it never runs behind the availability line, the role line or body copy.
+   * --top tracks the hero's top padding + portrait row; --name-bottom adds the
+   * two display lines. This relies on the copy being top-aligned below 900px
+   * (see Hero.tsx).
+   */
   .hero-visual {
+    --top: 5.75rem;
+    --name-bottom: calc(6.5rem + var(--text-display) * 1.68);
     position: absolute;
     pointer-events: none;
-    inset: 0 -38% auto 30%;
-    height: 20rem;
-    opacity: 0.7;
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 62%, transparent 82%);
+    inset: var(--top) -8% auto 46%;
+    height: calc(var(--name-bottom) - var(--top));
+    opacity: 0.8;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
   }
+  @media (min-width: 768px) {
+    .hero-visual {
+      --top: 7.25rem;
+      --name-bottom: calc(8rem + var(--text-display) * 1.68);
+      inset-inline: 42% -6%;
+    }
+  }
+  @media (max-width: 899px) {
+    /* The SVG's viewBox includes sky; crop into the terraces in the short slot. */
+    .hero-visual .hero-visual__svg {
+      padding: 0;
+      transform: scale(1.45) translateY(4%);
+    }
+  }
+  /*
+   * From 900px the hill gets its own column. Its left edge is pinned to the
+   * end of the 34rem copy column (plus a gutter), so at tablet widths it
+   * shrinks instead of sliding under the text.
+   */
   @media (min-width: 900px) {
     .hero-visual {
+      --pad: clamp(1.25rem, 4vw, 2.5rem);
+      --copy-end: calc(max(0px, (100% - 76rem) / 2) + var(--pad) + 34rem + 1.5rem);
       inset: 0 -4vw 0 auto;
-      width: 60%;
+      width: min(60%, calc(100% + 4vw - var(--copy-end)));
       height: 100%;
       opacity: 1;
-      mask-image: linear-gradient(to right, transparent 0%, #000 25%), linear-gradient(#000, #000);
+      mask-image: linear-gradient(to right, transparent 0%, #000 22%), linear-gradient(#000, #000);
       mask-composite: intersect;
     }
   }
@@ -180,6 +225,42 @@
     from {
       opacity: 0;
       transform: translateY(0.6em);
+    }
+  }
+  /*
+   * The name is the LCP element, so it is never hidden: it paints at full
+   * opacity on the first frame and draws itself in from a wide cut to the
+   * condensed display width while the rest of the hero rises around it.
+   */
+  .name-settle {
+    animation: name-settle 1100ms var(--ease-out-quint) both;
+  }
+  @keyframes name-settle {
+    from {
+      font-variation-settings: "wdth" 100, "opsz" 96;
+      letter-spacing: 0.01em;
+    }
+  }
+
+  /* Compact menu below md: a sheet that drops from the sticky header. */
+  .menu-sheet {
+    position: absolute;
+    inset: 100% 0 auto;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+    background: var(--color-night);
+  }
+  .menu-sheet[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-sheet {
+      animation: sheet-in 260ms var(--ease-out-quint);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
     }
   }
 
@@ -242,7 +323,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rise {
+    .rise,
+    .name-settle {
       animation: none;
     }
   }

@@ -23,6 +23,14 @@ export function CaseStudy() {
           <div>
             <h3 className="text-lg font-semibold">The situation</h3>
             <p className="mt-3 max-w-[34rem] text-silt">{flagship.context}</p>
+            <dl className="mt-10 grid max-w-[34rem] grid-cols-2 gap-x-8 gap-y-6">
+              {flagship.facts.map((f) => (
+                <div key={f.label} className="border-t border-line pt-3">
+                  <dt className="text-[0.95rem] text-silt">{f.label}</dt>
+                  <dd className="mt-1 font-semibold leading-snug">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
             {flagship.liveUrl && (
               <TrackedLink
                 event="project_click"
@@ -73,13 +81,6 @@ export function CaseStudy() {
           </ol>
         </figure>
 
-        <ul className="mt-16 flex flex-wrap gap-2" aria-label="Super Krishak stack">
-          {flagship.stack.map((s) => (
-            <li key={s} className="rounded-full border border-line px-4 py-1.5 text-[0.95rem]">
-              {s}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

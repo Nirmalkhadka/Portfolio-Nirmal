@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import { MobileMenu } from "@/components/MobileMenu";
 import { TrackedLink } from "@/components/Tracking";
 
 const links = [
@@ -10,7 +11,7 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-night/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line/60 bg-night/85 backdrop-blur-md">
       <nav className="shell flex h-16 items-center justify-between gap-6" aria-label="Main">
         <a href="#top" className="font-semibold tracking-tight">
           {profile.name}
@@ -24,16 +25,19 @@ export function Nav() {
             </li>
           ))}
         </ul>
-        <TrackedLink
-          event="cv_download"
-          target_id="nav"
-          href={profile.cvPath}
-          target="_blank"
-          rel="noopener"
-          className="btn btn-ghost !min-h-10 !px-4 text-sm"
-        >
-          View CV
-        </TrackedLink>
+        <div className="flex items-center gap-2">
+          <TrackedLink
+            event="cv_download"
+            target_id="nav"
+            href={profile.cvPath}
+            target="_blank"
+            rel="noopener"
+            className="btn btn-ghost !min-h-10 !px-4 text-sm"
+          >
+            View CV
+          </TrackedLink>
+          <MobileMenu links={links} email={profile.email} />
+        </div>
       </nav>
     </header>
   );
