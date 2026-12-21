@@ -24,7 +24,8 @@
 
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(3.6rem, 12.5vw, 10.5rem);
+  /* Also capped by viewport height so a 1280x720 laptop still sees the CTAs and skills above the fold. */
+  --text-display: clamp(3.6rem, min(12.5vw, 19svh), 10.5rem);
   --text-display--line-height: 0.84;
   --text-section: clamp(2.4rem, 6vw, 4.75rem);
   --text-section--line-height: 0.95;
