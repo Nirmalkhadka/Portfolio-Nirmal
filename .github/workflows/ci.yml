@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    name: Typecheck, lint, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+
+  e2e:
+    name: End-to-end (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Skip the rest of the job until the repo has a `test:e2e` script.
+      - name: Check for test:e2e script
+        id: e2e
+        run: |
+          if node -e "process.exit(require('./package.json').scripts['test:e2e']?0:1)"; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No test:e2e script in package.json; skipping e2e tests."
+          fi
+
+      - if: steps.e2e.outputs.enabled == 'true'
+        run: npm ci
+
+      - if: steps.e2e.outputs.enabled == 'true'
+        run: npx playwright install --with-deps chromium
+
+      # SUPABASE_URL is intentionally unset: tests that need Supabase skip themselves.
+      - if: steps.e2e.outputs.enabled == 'true'
+        run: npm run test:e2e
+
+      - if: failure() && steps.e2e.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
