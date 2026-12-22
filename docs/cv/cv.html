@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Source for public/cv/Nirmal_Khadka_CV.pdf. Edit this file, then run:
+    node docs/cv/build.mjs
+  One US Letter page. Times New Roman (Liberation Serif has the same metrics).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nirmal Khadka – CV</title>
+<style>
+  @page { size: Letter; margin: 0.36in 0.55in 0.32in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Times New Roman", "Liberation Serif", Tinos, serif; font-size: 10pt; line-height: 1.17; color: #111; }
+  a { color: #2E5DA8; text-decoration: underline; text-underline-offset: 1.5px; }
+  .blue { color: #2E5DA8; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: 0.01em; line-height: 1.05; }
+  .tag { font-size: 12pt; margin-top: 2px; }
+  .contact { color: #444; margin-top: 4px; }
+  .contact .sep { margin: 0 6px; color: #888; }
+  .links { margin-top: 4px; }
+  .links a { margin-right: 9px; }
+  header img { width: 70px; height: 70px; object-fit: cover; margin-top: 2px; }
+
+  .summary { border-top: 1px solid #bbb; margin-top: 7px; padding-top: 6px; }
+
+  h2 { font-size: 10.6pt; font-weight: 700; color: #2E5DA8; letter-spacing: 0.02em; border-bottom: 1px solid #555; margin: 7px 0 3px; padding-bottom: 1px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; margin-top: 3px; }
+  .row .when { font-weight: 400; color: #333; white-space: nowrap; margin-left: 12px; }
+  .row em { font-style: italic; }
+  .stack { font-style: italic; color: #555; font-size: 9.6pt; }
+  ul { margin: 1px 0 0 0; list-style: none; }
+  li { position: relative; padding-left: 30px; }
+  li::before { content: "●"; position: absolute; left: 12px; font-size: 7.5pt; top: 1px; }
+  .more a { margin-right: 9px; }
+
+  .skills { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 14px; }
+  .skills h3 { font-size: 10.2pt; font-weight: 700; }
+  .skills li { padding-left: 24px; }
+  .skills li::before { left: 8px; }
+  .muted { color: #444; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>NIRMAL KHADKA</h1>
+    <div class="tag blue">Full-Stack Developer &amp; QA</div>
+    <div class="contact">n01739167@gmail.com<span class="sep">|</span>9826488632<span class="sep">|</span>Balkumari, Lalitpur</div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/nirmal-khadka-8604792a6/">LinkedIn</a>
+      <a href="https://portfolio-nirmal-pi.vercel.app/">Portfolio</a>
+      <a href="https://github.com/Nirmalkhadka">GitHub</a>
+    </div>
+  </div>
+  <img src="../../public/nirmal.webp" alt="">
+</header>
+
+<p class="summary">
+  Software Engineering graduate working across full-stack web development and quality assurance. As Agri-Tech
+  Coordinator at Gham Power, I lead Super Krishak, a web platform for Nepali farmers built with TypeScript and
+  Django on AWS. I have built and deployed responsive web platforms with API integrations, and automated testing
+  frameworks using Playwright, SQLite and Jira. Comfortable across the stack, from UI features to test cases and
+  bug fixes, with a strong grasp of SDLC, deployment workflows and data integrity.
+</p>
+
+<h2>EXPERIENCE</h2>
+
+<div class="row"><span>Agri-Tech Coordinator, <em>Gham Power</em></span><span class="when">2026 – Present</span></div>
+<ul>
+  <li>Lead the Super Krishak web platform for smallholder farmers across Nepal: scope, priorities and release plan</li>
+  <li>Co-built the TypeScript frontend and Django REST backend with one developer</li>
+  <li>Turned field-team and farmer needs into features and acceptance criteria</li>
+  <li>Ran QA and user acceptance testing before each release; managed deployment and hosting on AWS</li>
+</ul>
+<div class="more"><a href="https://portfolio-nirmal-pi.vercel.app/#super-krishak">Case study: Super Krishak</a></div>
+
+<div class="row"><span>Project Management &amp; QA Intern, <em>Amnil Technology</em></span><span class="when">10/2025 – 01/2026</span></div>
+<ul>
+  <li>Performed manual testing on development and UAT environments; created, executed, and documented test cases</li>
+  <li>Identified UI, functional, and workflow defects and reported them in Jira</li>
+  <li>Assisted developers in debugging and issue resolution; collaborated closely with the QA and dev teams</li>
+  <li>Participated in sprint reviews and release validation</li>
+</ul>
+
+<div class="row"><span>Frontend Development Intern, <em>Sera Education Hub</em></span><span class="when">Aug 2025 (short-term)</span></div>
+<ul>
+  <li>Developed and maintained responsive web platforms; integrated APIs and ensured system functionality</li>
+  <li>Improved performance and user experience; supported deployment and updates of live systems</li>
+</ul>
+<div class="more"><a href="https://sera.com.np/">Live: sera.com.np</a> <a href="https://training.sera.com.np/">Live: training.sera.com.np</a></div>
+
+<h2>PROJECTS</h2>
+
+<div class="row"><span>MediCheck Pro — Healthcare Data Validation Framework</span></div>
+<div class="stack">Playwright + SQLite + Jira REST API</div>
+<ul>
+  <li>Validated data integrity between SQLite database and web UI for patient claims</li>
+  <li>Implemented automated Jira bug creation triggered by database/UI mismatches</li>
+  <li>Built Page Object Model architecture for scalable, maintainable test suites</li>
+  <li>Applied boundary value analysis and edge-case testing; configured GitHub Actions CI/CD pipeline</li>
+</ul>
+<div class="more"><a href="https://github.com/Nirmalkhadka/MediCheck-Pro-Automated-Healthcare-Data-Validation-E2E-Testing-Framework">GitHub</a></div>
+
+<div class="row"><span>UNIFINDER — Educational Platform Connecting Students with Universities</span></div>
+<div class="stack">React, Bootstrap</div>
+<ul>
+  <li>Developed and maintained a responsive web-based platform end to end</li>
+  <li>Designed intuitive, responsive UI and navigation flows for a non-technical user base</li>
+  <li>Deployed the application and managed ongoing updates</li>
+</ul>
+<div class="more"><a href="https://github.com/Nirmalkhadka/Uni-Finder">GitHub</a> <a href="https://uni-finder-liart.vercel.app/">Demo</a></div>
+
+<h2>EDUCATION</h2>
+<div class="row"><span>Bachelor of Software Engineering, Nepal College of Information Technology</span><span class="when">2021 – 2025</span></div>
+<div class="muted">GPA: 3.15 / 4.0 · Balkumari, Lalitpur</div>
+
+<h2>SKILLS</h2>
+<div class="skills">
+  <div>
+    <h3>Development</h3>
+    <ul>
+      <li>TypeScript, React, Django REST APIs</li>
+      <li>Web app development &amp; API integration</li>
+      <li>Responsive UI &amp; performance optimization</li>
+      <li>Git &amp; GitHub</li>
+    </ul>
+  </div>
+  <div>
+    <h3>QA &amp; Testing</h3>
+    <ul>
+      <li>Manual &amp; automation testing (Playwright)</li>
+      <li>Test case writing, bug reporting (Jira)</li>
+      <li>API testing (Postman), UAT</li>
+      <li>SQL vs. UI data integrity validation</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Tools &amp; Platforms</h3>
+    <ul>
+      <li>AWS, deployment &amp; live system updates</li>
+      <li>Jira, Postman, SQLite</li>
+      <li>GitHub Actions (CI/CD)</li>
+      <li>SDLC &amp; defect lifecycle</li>
+    </ul>
+  </div>
+</div>
+
+<h2>EXTRACURRICULARS &amp; LEADERSHIP</h2>
+<ul>
+  <li>NCIT Inter-College Hackathon — Team Lead, 2024 — Built a payment gateway using blockchain technology</li>
+  <li>Kathmandu University TechSprint, 2023 — Built a hand-sign detection AI model, improving accuracy over the prior baseline</li>
+  <li>UGC Entrepreneurship Challenge, 2022 — Developed business case and execution plan</li>
+</ul>
+</body>
+</html>
