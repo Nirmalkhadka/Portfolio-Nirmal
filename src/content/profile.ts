@@ -21,8 +21,8 @@ export const profile = {
   phone: "+977 9826488632",
   showPhone: false,
   github: "https://github.com/Nirmalkhadka",
-  // Add your LinkedIn profile URL here. Leave empty to hide the link.
-  linkedin: "",
+  // Leave empty to hide the link.
+  linkedin: "https://www.linkedin.com/in/nirmal-khadka-8604792a6/",
   cvPath: "/cv/Nirmal_Khadka_CV.pdf",
   photo: "/nirmal.webp",
   coreSkills: ["TypeScript", "React", "Next.js", "Django", "AWS", "Playwright"],
