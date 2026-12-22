@@ -53,7 +53,9 @@ function ProjectItem({ project }: { project: Project }) {
               rel="noopener"
               className="link text-gham"
             >
-              Live site<span className="sr-only"> for {project.title}</span>
+              {/* A QA project's public page is its test report, not a product. */}
+              {project.category === "quality" ? "Test report" : "Live site"}
+              <span className="sr-only"> for {project.title}</span>
             </TrackedLink>
           )}
           {project.repo_url && (

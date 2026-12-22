@@ -39,10 +39,8 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   };
   const values = { ...raw, company: raw.company ?? "" };
 
-  // Spam traps: a hidden field humans leave empty, and a minimum fill time.
-  const honeypot = String(formData.get("website") ?? "");
-  const startedAt = Number(formData.get("started_at") ?? 0);
-  if (honeypot || (startedAt && Date.now() - startedAt < MIN_FILL_MS)) {
+  // Hidden field that only bots fill in: pretend it worked so they move on.
+  if (String(formData.get("website") ?? "")) {
     return { status: "success", message: "Thanks. Your message is in, and I'll reply by email." };
   }
 
@@ -54,6 +52,19 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
       fieldErrors[key] ??= issue.message;
     }
     return { status: "error", message: "Check the highlighted fields.", fieldErrors, values };
+  }
+
+  // A valid form sent within seconds of first touching it is usually a bot,
+  // but can be a person with autofill and a pasted message. Never drop it
+  // silently: ask for a second click. The client keeps the original start
+  // time, so the retry goes through.
+  const startedAt = Number(formData.get("started_at") ?? 0);
+  if (startedAt && Date.now() - startedAt < MIN_FILL_MS) {
+    return {
+      status: "error",
+      message: "That was quick. Check your message, then press Send again.",
+      values,
+    };
   }
 
   const supabase = getPublicClient();

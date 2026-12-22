@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitContact, type ContactField, type ContactState } from "@/app/actions/contact";
 
 const initialState: ContactState = { status: "idle", message: "" };
@@ -22,11 +22,23 @@ function FieldError({ id, error }: { id: string; error?: string }) {
   );
 }
 
+const FIELD_ORDER: ContactField[] = ["name", "email", "company", "opportunity", "message"];
+
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialState);
   // When the visitor first interacted. Kept in a ref because React resets the
   // form (and the hidden input) after each submit.
   const startedAt = useRef(0);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // After a failed submit, move focus to the first field that needs fixing so
+  // keyboard and screen-reader users land on the problem, not the page body.
+  useEffect(() => {
+    if (state.status !== "error") return;
+    const first = FIELD_ORDER.find((f) => state.fieldErrors?.[f]);
+    const target = first ? formRef.current?.elements.namedItem(first) : null;
+    if (target instanceof HTMLElement) target.focus();
+  }, [state]);
 
   const v = state.values ?? {};
   const err = (f: ContactField) => state.fieldErrors?.[f];
@@ -46,6 +58,7 @@ export function ContactForm() {
 
   return (
     <form
+      ref={formRef}
       action={formAction}
       className="space-y-5"
       noValidate
