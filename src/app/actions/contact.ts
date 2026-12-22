@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { profile } from "@/content/profile";
 import { clientIp, hashIp } from "@/lib/request";
-import { getAdminClient } from "@/lib/supabase/server";
+import { getPublicClient } from "@/lib/supabase/server";
 
 export type ContactField = "name" | "email" | "company" | "opportunity" | "message";
 
@@ -27,8 +27,6 @@ const schema = z.object({
     .max(5000, "Keep the message under 5,000 characters."),
 });
 
-const RATE_LIMIT = 3;
-const RATE_WINDOW_MINUTES = 10;
 const MIN_FILL_MS = 2500;
 
 export async function submitContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
@@ -58,7 +56,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return { status: "error", message: "Check the highlighted fields.", fieldErrors, values };
   }
 
-  const supabase = getAdminClient();
+  const supabase = getPublicClient();
   if (!supabase) {
     return {
       status: "error",
@@ -68,33 +66,26 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   }
 
   const h = await headers();
-  const ipHash = hashIp(clientIp(h));
 
-  if (ipHash) {
-    const since = new Date(Date.now() - RATE_WINDOW_MINUTES * 60_000).toISOString();
-    const { count } = await supabase
-      .from("contact_submissions")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", ipHash)
-      .gte("created_at", since);
-    if ((count ?? 0) >= RATE_LIMIT) {
+  // Inserted with the publishable key. RLS allows the insert but not reads,
+  // so no .select() here. A database trigger allows 3 messages per hashed IP
+  // per 10 minutes and raises "rate_limited" after that.
+  const { error } = await supabase.from("contact_submissions").insert({
+    ...parsed.data,
+    company: parsed.data.company || null,
+    source_path: h.get("referer")?.slice(0, 300) ?? null,
+    ip_hash: hashIp(clientIp(h)),
+    user_agent: h.get("user-agent")?.slice(0, 300) ?? null,
+  });
+
+  if (error) {
+    if (error.message === "rate_limited") {
       return {
         status: "error",
         message: `You've sent several messages in a few minutes. Try again later or email ${profile.email}.`,
         values,
       };
     }
-  }
-
-  const { error } = await supabase.from("contact_submissions").insert({
-    ...parsed.data,
-    company: parsed.data.company || null,
-    source_path: h.get("referer")?.slice(0, 300) ?? null,
-    ip_hash: ipHash,
-    user_agent: h.get("user-agent")?.slice(0, 300) ?? null,
-  });
-
-  if (error) {
     console.error("[contact] insert failed:", error.message);
     return {
       status: "error",
