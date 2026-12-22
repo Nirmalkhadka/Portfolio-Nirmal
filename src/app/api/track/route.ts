@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { deviceFrom, isBot } from "@/lib/request";
-import { getAdminClient } from "@/lib/supabase/server";
+import { getPublicClient } from "@/lib/supabase/server";
 import { ANALYTICS_EVENTS } from "@/lib/types";
 
 const eventSchema = z.object({
@@ -11,10 +11,13 @@ const eventSchema = z.object({
   sid: z.string().max(64).optional(),
 });
 
-/** Lightweight first-party analytics. Accepts sendBeacon / fetch keepalive. */
+/**
+ * Lightweight first-party analytics. Accepts sendBeacon / fetch keepalive.
+ * Inserted with the publishable key: RLS allows inserts, only admins can read.
+ */
 export async function POST(request: Request) {
   const userAgent = request.headers.get("user-agent");
-  const supabase = getAdminClient();
+  const supabase = getPublicClient();
   if (!supabase || isBot(userAgent)) return new Response(null, { status: 204 });
 
   let body: unknown;
