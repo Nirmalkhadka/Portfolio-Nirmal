@@ -1,14 +1,9 @@
--- Seed data: projects (from GitHub + CV + Super Krishak) and skills.
+-- Seed data: projects and skills.
 -- Re-running updates existing rows by slug / (group_name, name).
 
 insert into public.projects
   (slug, title, summary, stack, category, year, role, repo_url, live_url, featured, sort_order)
 values
-  ('super-krishak', 'Super Krishak',
-   'Gham Power''s web platform for farmers. I lead the product and co-built it with one developer.',
-   array['TypeScript','Django','AWS'], 'product', 2026, 'Project lead & co-developer',
-   null, null, true, 0),
-
   ('medicheck-pro', 'MediCheck Pro',
    'Playwright framework that checks patient-claim data in SQLite against the web UI and files a Jira bug automatically when they disagree.',
    array['TypeScript','Playwright','SQLite','Jira REST API','GitHub Actions'], 'quality', 2026, 'Solo',

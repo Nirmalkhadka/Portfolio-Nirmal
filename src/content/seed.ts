@@ -7,20 +7,6 @@ import type { Project, Skill } from "@/lib/types";
 
 export const seedProjects: Project[] = [
   {
-    slug: "super-krishak",
-    title: "Super Krishak",
-    summary:
-      "Gham Power's web platform for farmers. I lead the product and co-built it with one developer.",
-    stack: ["TypeScript", "Django", "AWS"],
-    category: "product",
-    year: 2026,
-    role: "Project lead & co-developer",
-    repo_url: null,
-    live_url: null,
-    featured: true,
-    sort_order: 0,
-  },
-  {
     slug: "medicheck-pro",
     title: "MediCheck Pro",
     summary:
