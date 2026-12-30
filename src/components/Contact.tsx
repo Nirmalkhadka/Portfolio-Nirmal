@@ -8,7 +8,7 @@ export function Contact() {
       <div className="shell grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <h2 id="contact-title" className="section-title">
-            Hiring for development or QA?
+            Hiring for frontend development?
           </h2>
           <p className="mt-5 max-w-[28rem] text-silt">
             Tell me about the role. I reply within two working days, usually sooner.

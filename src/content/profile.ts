@@ -10,7 +10,7 @@ export const profile = {
   name: "Nirmal Khadka",
   shortName: "Nirmal",
   initials: "NK",
-  role: "Full-stack developer & QA engineer",
+  role: "Frontend developer",
   location: "Lalitpur, Nepal",
   availability: "Open to frontend development opportunities",
   email: "n01739167@gmail.com",
