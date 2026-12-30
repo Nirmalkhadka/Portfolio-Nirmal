@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { flagship, profile } from "@/content/profile";
+import { profile } from "@/content/profile";
 import { LEVELS, levelAt, terracePoint } from "@/components/hero/terrain";
 
 export const alt = `${profile.name}, ${profile.role}`;
@@ -50,9 +50,8 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 132, fontWeight: 700, lineHeight: 0.9, letterSpacing: -4 }}>Nirmal</div>
           <div style={{ fontSize: 132, fontWeight: 700, lineHeight: 0.9, letterSpacing: -4 }}>Khadka</div>
-          <div style={{ fontSize: 34, marginTop: 28, maxWidth: 640 }}>{profile.role}</div>
           <div style={{ fontSize: 26, marginTop: 10, color: "#f4b23e" }}>
-            {`${profile.currentTitle} at ${profile.currentCompany}, leading ${flagship.name}`}
+            React · TypeScript · Responsive UI · API Integration
           </div>
         </div>
       </div>

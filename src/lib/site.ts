@@ -7,6 +7,6 @@ export const siteUrl = (
     : "http://localhost:3000")
 ).replace(/\/$/, "");
 
-export const siteTitle = `${profile.name} | Full-stack developer & QA engineer`;
+export const siteTitle = `${profile.name} | Frontend Developer`;
 export const siteDescription =
-  "Full-stack developer and QA engineer in Lalitpur, Nepal. Agri-Tech Coordinator at Gham Power, leading the Super Krishak platform (TypeScript, Django, AWS). TypeScript, React, Next.js, Django, Playwright.";
+  "Frontend developer in Lalitpur, Nepal. React, TypeScript, responsive web interfaces, API integration, and quality assurance.";

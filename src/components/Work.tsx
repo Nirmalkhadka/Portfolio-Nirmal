@@ -1,4 +1,3 @@
-import { flagship } from "@/content/profile";
 import { TrackedLink } from "@/components/Tracking";
 import { getProjects } from "@/lib/data";
 import type { Project, ProjectCategory } from "@/lib/types";
@@ -77,7 +76,7 @@ function ProjectItem({ project }: { project: Project }) {
 }
 
 export async function Work() {
-  const projects = (await getProjects()).filter((p) => p.slug !== flagship.slug);
+  const projects = await getProjects();
 
   return (
     <section id="work" className="border-b border-line/70 py-24 md:py-32" aria-labelledby="work-title">

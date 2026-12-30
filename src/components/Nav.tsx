@@ -3,7 +3,7 @@ import { MobileMenu } from "@/components/MobileMenu";
 import { TrackedLink } from "@/components/Tracking";
 
 const links = [
-  { href: "#super-krishak", label: "Super Krishak" },
+  { href: "#work", label: "Projects" },
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },

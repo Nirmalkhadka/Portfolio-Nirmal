@@ -29,7 +29,7 @@ export default function NotFound() {
           <p className="text-silt">Error 404</p>
           <h1 className="display mt-4 max-w-[9ch]">Page not found</h1>
           <p className="mt-6 max-w-[32rem] text-[clamp(1.15rem,2vw,1.35rem)] leading-snug">
-            The link may be old or mistyped. Everything about my work, from Super Krishak to my CV, is on the
+            The link may be old or mistyped. My projects and CV are available on the
             home page.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

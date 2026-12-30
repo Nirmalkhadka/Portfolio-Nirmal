@@ -28,9 +28,8 @@ export const metadata: Metadata = {
     "Django",
     "AWS",
     "Playwright",
-    "agri-tech",
-    "Gham Power",
-    "Super Krishak",
+    "frontend development",
+    "responsive web design",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -61,9 +60,8 @@ const personJsonLd = {
   email: `mailto:${profile.email}`,
   image: `${siteUrl}${profile.photo}`,
   address: { "@type": "PostalAddress", addressLocality: "Lalitpur", addressCountry: "NP" },
-  worksFor: { "@type": "Organization", name: profile.currentCompany },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Nepal College of Information Technology" },
-  knowsAbout: ["TypeScript", "React", "Next.js", "Django", "AWS", "Playwright", "QA automation"],
+  knowsAbout: ["React", "TypeScript", "JavaScript", "Responsive web design", "REST APIs", "Playwright"],
   sameAs: [profile.github, profile.linkedin].filter(Boolean),
 };
 

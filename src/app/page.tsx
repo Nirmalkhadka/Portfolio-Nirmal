@@ -1,4 +1,3 @@
-import { CaseStudy } from "@/components/CaseStudy";
 import { Contact, Footer } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
@@ -12,7 +11,6 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <CaseStudy />
         <Work />
         <Experience />
         <Contact />

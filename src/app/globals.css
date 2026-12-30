@@ -264,18 +264,6 @@
     }
   }
 
-  /* Irrigation flow through the Super Krishak architecture, lit by scroll. */
-  .flow-line {
-    background: linear-gradient(to right, var(--color-water), var(--color-gham));
-    transform-origin: left;
-  }
-  @media (max-width: 767px) {
-    .flow-line {
-      background: linear-gradient(to bottom, var(--color-water), var(--color-gham));
-      transform-origin: top;
-    }
-  }
-
   /* Experience timeline rail fills as you scroll past it. */
   .rail-fill {
     transform-origin: top;
