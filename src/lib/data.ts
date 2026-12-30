@@ -15,6 +15,7 @@ import type { Project, Skill, SkillGroup } from "@/lib/types";
 
 const PROJECT_COLUMNS =
   "slug,title,summary,stack,category,year,role,repo_url,live_url,featured,sort_order";
+const PORTFOLIO_PROJECTS = ["unifinder", "storefront"];
 
 export async function getProjects(): Promise<Project[]> {
   "use cache";
@@ -22,19 +23,20 @@ export async function getProjects(): Promise<Project[]> {
   cacheTag("projects");
 
   const supabase = getPublicClient();
-  if (!supabase) return seedProjects.filter((project) => project.slug !== "super-krishak");
+  if (!supabase) return seedProjects;
 
   const { data, error } = await supabase
     .from("projects")
     .select(PROJECT_COLUMNS)
     .eq("is_published", true)
+    .in("slug", PORTFOLIO_PROJECTS)
     .order("sort_order", { ascending: true });
 
   if (error || !data?.length) {
     if (error) console.error("[data] projects fallback:", error.message);
-    return seedProjects.filter((project) => project.slug !== "super-krishak");
+    return seedProjects;
   }
-  return (data as Project[]).filter((project) => project.slug !== "super-krishak");
+  return data as Project[];
 }
 
 export async function getSkillGroups(): Promise<SkillGroup[]> {
@@ -42,17 +44,7 @@ export async function getSkillGroups(): Promise<SkillGroup[]> {
   cacheLife("minutes");
   cacheTag("skills");
 
-  let skills: Skill[] = seedSkills;
-  const supabase = getPublicClient();
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("skills")
-      .select("name,group_name,sort_order")
-      .eq("is_published", true)
-      .order("sort_order", { ascending: true });
-    if (error) console.error("[data] skills fallback:", error.message);
-    else if (data?.length) skills = data as Skill[];
-  }
+  const skills: Skill[] = seedSkills;
 
   const groups = new Map<string, string[]>();
   for (const s of skills) {

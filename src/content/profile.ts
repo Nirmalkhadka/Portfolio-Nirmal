@@ -27,7 +27,7 @@ export const profile = {
   pitch:
     "Frontend developer focused on responsive React interfaces, reusable components, API integration, and reliable user experiences.",
   summary:
-    "Software Engineering graduate (NCIT, 2025) who works across the stack: shipping UI features, wiring APIs, deploying, then writing the test cases that keep it working. I care about data integrity and about software that reaches people outside the tech bubble, which is why I work in agri-tech.",
+    "Software Engineering graduate (NCIT, 2025) with frontend project experience building React and Next.js interfaces, responsive layouts, API-connected user flows, and interactive product browsing. QA internship experience adds practical skill in test cases, defect reporting, and release validation.",
 } as const;
 
 export type ExperienceItem = {

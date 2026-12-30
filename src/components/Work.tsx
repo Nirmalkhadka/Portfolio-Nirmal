@@ -5,13 +5,8 @@ import type { Project, ProjectCategory } from "@/lib/types";
 const columns: { category: ProjectCategory; title: string; blurb: string }[] = [
   {
     category: "product",
-    title: "Building products",
-    blurb: "Web apps I designed, built and deployed.",
-  },
-  {
-    category: "quality",
-    title: "Quality & data",
-    blurb: "Test automation and data pipelines that catch problems before users do.",
+    title: "Frontend projects",
+    blurb: "Responsive React interfaces, API-driven user flows, and interactive product browsing.",
   },
 ];
 
@@ -82,27 +77,26 @@ export async function Work() {
     <section id="work" className="border-b border-line/70 py-24 md:py-32" aria-labelledby="work-title">
       <div className="shell">
         <h2 id="work-title" className="section-title">
-          I build it,
+          Interfaces built
           <br />
-          then I try to break it.
+          for real user flows.
         </h2>
         <p className="mt-5 max-w-[36rem] text-silt">
-          Half my work ships features. The other half proves they hold up: automated tests, data checks
-          and release validation.
+          I turn product requirements into responsive components, connect them to data and APIs, and test the
+          key paths users rely on.
         </p>
 
-        {/* Columns share a subgrid row, so both project lists start on the same line. */}
-        <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-8">
+        <div className="mt-16 grid gap-16 lg:grid-cols-1">
           {columns.map((col) => {
             const items = projects.filter((p) => p.category === col.category);
             if (!items.length) return null;
             return (
-              <div key={col.category} className="lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+              <div key={col.category}>
                 <div>
                   <h3 className="text-lg font-semibold">{col.title}</h3>
                   <p className="mt-1 max-w-[30rem] text-silt">{col.blurb}</p>
                 </div>
-                <ul className="mt-8 lg:mt-0">
+                <ul className="mt-8 grid gap-x-16 lg:grid-cols-2">
                   {items.map((p) => (
                     <ProjectItem key={p.slug} project={p} />
                   ))}
