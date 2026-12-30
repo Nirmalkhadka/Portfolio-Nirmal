@@ -22,7 +22,7 @@ export async function getProjects(): Promise<Project[]> {
   cacheTag("projects");
 
   const supabase = getPublicClient();
-  if (!supabase) return seedProjects;
+  if (!supabase) return seedProjects.filter((project) => project.slug !== "super-krishak");
 
   const { data, error } = await supabase
     .from("projects")
@@ -32,9 +32,9 @@ export async function getProjects(): Promise<Project[]> {
 
   if (error || !data?.length) {
     if (error) console.error("[data] projects fallback:", error.message);
-    return seedProjects;
+    return seedProjects.filter((project) => project.slug !== "super-krishak");
   }
-  return data as Project[];
+  return (data as Project[]).filter((project) => project.slug !== "super-krishak");
 }
 
 export async function getSkillGroups(): Promise<SkillGroup[]> {

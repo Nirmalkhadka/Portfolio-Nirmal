@@ -1,7 +1,6 @@
 # Nirmal Khadka — portfolio
 
-Personal site for recruiters and hiring managers: who I am, the Super Krishak case study, my work in
-development and QA, and a contact form that lands in Supabase.
+Personal site for recruiters and hiring managers: frontend development projects, QA experience, and a contact form that lands in Supabase.
 
 Live: [portfolio-nirmal-pi.vercel.app](https://portfolio-nirmal-pi.vercel.app) ·
 custom domain [nirmalkhadka1.com.np](https://nirmalkhadka1.com.np) once its DNS records are added (see below).
@@ -57,7 +56,7 @@ src/
     hero/                 3D scene, SVG fallback, shared terrain geometry
     CaseStudy.tsx, Work.tsx, Experience.tsx, Contact.tsx, ContactForm.tsx, Nav.tsx
   content/
-    profile.ts            Bio, experience, Super Krishak case study (edit here)
+    profile.ts            Bio and experience (edit here)
     seed.ts               Fallback projects and skills (mirror of supabase/seed.sql)
   lib/                    Supabase clients, cached data loaders, tracking helpers
   proxy.ts                Guards /admin (session refresh, redirects to login)

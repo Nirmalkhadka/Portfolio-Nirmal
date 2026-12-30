@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { flagship, profile } from "@/content/profile";
+import { profile } from "@/content/profile";
 import { HeroVisual } from "@/components/hero/HeroVisual";
 import { TrackedLink } from "@/components/Tracking";
 
@@ -38,7 +38,7 @@ export function Hero() {
           className="rise mt-6 max-w-[34rem] text-[clamp(1.2rem,2.2vw,1.5rem)] font-medium leading-snug"
           style={{ "--i": 2 } as React.CSSProperties}
         >
-          {profile.role}. {profile.currentTitle} at {profile.currentCompany}.
+          {profile.role}.
         </p>
         <p className="rise mt-3 max-w-[34rem] text-silt" style={{ "--i": 3 } as React.CSSProperties}>
           {profile.pitch}
@@ -70,19 +70,6 @@ export function Hero() {
         </ul>
       </div>
 
-      <a
-        href={`#${flagship.slug}`}
-        className="group relative z-10 block border-t border-line/70 bg-night/70 backdrop-blur-sm"
-      >
-        <div className="shell flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-          <span>
-            <span className="text-silt">Flagship project: </span>
-            <span className="font-semibold">{flagship.name}</span>
-            <span className="text-silt">, {flagship.stack.filter((s) => s !== "Django REST APIs").join(", ")}</span>
-          </span>
-          <span className="text-gham transition-transform group-hover:translate-y-0.5">Read the case study</span>
-        </div>
-      </a>
     </section>
   );
 }
