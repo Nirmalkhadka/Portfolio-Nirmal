@@ -7,20 +7,6 @@ import type { Project, Skill } from "@/lib/types";
 
 export const seedProjects: Project[] = [
   {
-    slug: "unifinder",
-    title: "UniFinder",
-    summary:
-      "React frontend for students exploring universities abroad, with responsive pages, profile and recommendation flows, API requests, consultations, and user-management dashboards.",
-    stack: ["React", "Bootstrap", "SCSS", "Axios", "EmailJS"],
-    category: "product",
-    year: 2025,
-    role: "Frontend, end to end",
-    repo_url: "https://github.com/Nirmalkhadka/Uni-Finder",
-    live_url: "https://uni-finder-liart.vercel.app",
-    featured: true,
-    sort_order: 0,
-  },
-  {
     slug: "storefront",
     title: "Storefront",
     summary:
