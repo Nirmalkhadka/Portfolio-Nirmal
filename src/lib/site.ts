@@ -7,6 +7,6 @@ export const siteUrl = (
     : "http://localhost:3000")
 ).replace(/\/$/, "");
 
-export const siteTitle = `${profile.name} | Frontend Developer`;
+export const siteTitle = `${profile.name} | Frontend Development Fellow`;
 export const siteDescription =
-  "Frontend developer in Lalitpur, Nepal. React, TypeScript, responsive web interfaces, API integration, and quality assurance.";
+  "Frontend developer in Lalitpur, Nepal, focused on React, HTML, CSS, JavaScript, Figma-to-UI implementation, responsive web interfaces, REST API integration, and reusable components.";

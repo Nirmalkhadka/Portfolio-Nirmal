@@ -6,7 +6,7 @@ const columns: { category: ProjectCategory; title: string; blurb: string }[] = [
   {
     category: "product",
     title: "Frontend projects",
-    blurb: "Responsive React interfaces, API-driven user flows, and interactive product browsing.",
+    blurb: "Figma-to-UI implementation, responsive interfaces, API-driven user flows, and interactive product experiences.",
   },
 ];
 
@@ -77,13 +77,13 @@ export async function Work() {
     <section id="work" className="border-b border-line/70 py-24 md:py-32" aria-labelledby="work-title">
       <div className="shell">
         <h2 id="work-title" className="section-title">
-          Interfaces built
+          Frontend development
           <br />
-          for real user flows.
+          in practice.
         </h2>
         <p className="mt-5 max-w-[36rem] text-silt">
-          I turn product requirements into responsive components, connect them to data and APIs, and test the
-          key paths users rely on.
+          Responsive web and mobile-friendly interfaces, reusable components, API integration, maps, forms,
+          search, filters, and user dashboards.
         </p>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-1">

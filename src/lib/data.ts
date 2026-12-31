@@ -15,7 +15,7 @@ import type { Project, Skill, SkillGroup } from "@/lib/types";
 
 const PROJECT_COLUMNS =
   "slug,title,summary,stack,category,year,role,repo_url,live_url,featured,sort_order";
-const PORTFOLIO_PROJECTS = ["unifinder", "storefront"];
+const PORTFOLIO_PROJECTS = ["unifinder", "storefront", "ev-station-finder"];
 
 export async function getProjects(): Promise<Project[]> {
   "use cache";
