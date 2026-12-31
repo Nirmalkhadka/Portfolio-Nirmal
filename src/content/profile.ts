@@ -23,11 +23,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/nirmal-khadka-8604792a6/",
   cvPath: "/cv/Nirmal_Khadka_CV.pdf",
   photo: "/nirmal.webp",
-  coreSkills: ["React", "TypeScript", "JavaScript", "Responsive UI", "REST APIs", "Git"],
+  coreSkills: ["HTML", "CSS", "JavaScript", "React.js", "Figma to UI", "REST APIs"],
   pitch:
-    "Frontend developer focused on responsive React interfaces, reusable components, API integration, and reliable user experiences.",
+    "Frontend developer focused on turning Figma designs and prototypes into responsive React interfaces, reusable components, API-connected flows, and clear navigation. Interested in practical digital tools for farmers, agribusinesses, cooperatives, and local service providers.",
   summary:
-    "Software Engineering graduate (NCIT, 2025) who works across the stack: shipping UI features, wiring APIs, deploying, then writing the test cases that keep it working. I care about data integrity and about software that reaches people outside the tech bubble, which is why I work in agri-tech.",
+    "Software Engineering graduate (NCIT, 2025) with practical frontend experience using HTML, CSS, JavaScript, React, TypeScript, Next.js, responsive design, component-based architecture, Figma-to-UI implementation, and REST API integration. QA internship experience adds practical skill in debugging, defect reporting, and release validation.",
 } as const;
 
 export type ExperienceItem = {
